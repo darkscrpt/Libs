@@ -31,9 +31,8 @@ if not ok or type(data) ~= "string" or #data == 0 then
 return nil
 end
 EnsureFolder(Folder)
-local safeName = fileName or tostring(url):match("([^/%?]+)$") or ("asset_" .. tostring(math.random(100000, 999999)))
-safeName = safeName:gsub("[^%w%._%-]", "_")
-if not safeName:match("%.%w+$") then safeName ..= ".png" end
+local safeName = (fileName or tostring(url):match("([^/\?]+)￼
+￼") then safeName ..= ".png" end
 local path = Folder .. "/" .. safeName
 local okW = pcall(writefile, path, data)
 if not okW then return nil end
@@ -109,8 +108,8 @@ local DIM = Color3.fromRGB(135, 129, 138)
 local FONT = Enum.Font.GothamMedium
 local WHITE = Color3.new(1, 1, 1)
 local MB1, TOUCH = Enum.UserInputType.MouseButton1, Enum.UserInputType.Touch
-local DESIGN_W, DESIGN_H = 997, 840
-local SIDEBAR_W = 138
+local DESIGN_W, DESIGN_H = 973, 840
+local SIDEBAR_W = 114
 local function New(Class, Props, Parent)
 local o = Instance.new(Class)
 for k, v in pairs(Props) do o[k] = v end
@@ -156,7 +155,8 @@ local function SetAccent(c)
 Accent = c
 for i = #Hooks, 1, -1 do
 local h = Hooks[i]
-if h[1].Parent == nil then table.remove(Hooks, i) else h[2]() end
+if h[1].Parent == nil then table.remove(Hooks, i) else h
+end
 end
 end
 local Root, Scale, Popup, Blocker, Drop, DropBlocker, Listening, ActiveDrag, Notifier, WmOpts
@@ -195,7 +195,7 @@ Cfg(key).enabled = v
 local r = Registry[key]
 if r then
 for i = #r, 1, -1 do
-if r[i][1].Parent == nil then table.remove(r, i) else r[i][2](https://www.google.com/search?q=v) end
+if r[i][1].Parent == nil then table.remove(r, i) else r[i]2 end
 end
 end
 Call(key, v)
@@ -749,7 +749,7 @@ if FS_OK and type(listfiles) == "function" then
 local okl, files = pcall(listfiles, Folder)
 if okl and type(files) == "table" then
 for _, path in ipairs(files) do
-local n = tostring(path):match("([^/\\]+)%.json$")
+local n = tostring(path):match("([^/\]+)%.json$")
 if n then table.insert(names, n) end
 end
 end
@@ -975,10 +975,10 @@ e = InlineEntry(e)
 AddEntry(sec, e)
 local ctrl = {
 Get = function() return e.get() end,
-Set = function(_, v) e.set(v); RefreshAll() end,
+Set = function(, v) e.set(v); RefreshAll() end,
 }
 if t == "dropdown" or t == "multi" or t == "search" then
-local function updateList(_, newList)
+local function updateList(, newList)
 if type(_) == "table" and newList == nil then
 newList = _
 end
@@ -1023,7 +1023,7 @@ MakeCheck(self.Panel, o.Name, 19, cy, 30, 22, 62, 260, function() return c.enabl
 function(v) SetEnabled(key, v) end, key)
 if o.Options then
 local specs = {}
-for _, s in ipairs(o.Options) do table.insert(specs, Spec(s)) end
+for , s in ipairs(o.Options) do table.insert(specs, Spec(s)) end
 InitOpts(key, specs)
 local dots = New("TextButton", { Text = "···", Font = FONT, TextSize = 26, TextColor3 = C.Off,
 TextTransparency = 0.3, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0, 0.5),
@@ -1037,7 +1037,7 @@ self.Panel.Size = UDim2.fromOffset(412, self.Y + 10)
 if o.Default and o.Callback then task.defer(o.Callback, true) end
 return {
 Get = function() return c.enabled end,
-Set = function(_, v) SetEnabled(key, v == true) end,
+Set = function(, v) SetEnabled(key, v == true) end,
 Options = c.options,
 }
 end
@@ -1176,7 +1176,7 @@ local Filler = New("Frame", { BackgroundColor3 = WHITE, BorderSizePixel = 0,
 Position = UDim2.fromOffset(SIDEBAR_W - 37, 0), Size = UDim2.fromOffset(37, DESIGN_H) }, Sidebar)
 Grad(Filler, Color3.fromRGB(34, 31, 38), Color3.fromRGB(19, 17, 23), 90)
 local isUrlLogo = type(Logo) == "string" and Logo:match("^https?://") ~= nil
-local markSize = isUrlLogo and Vector2.new(SIDEBAR_W - 22, 42) or Vector2.new(46, 46)
+local markSize = isUrlLogo and Vector2.new(90, 42) or Vector2.new(46, 46)
 local Mark, MarkIsCustom = Icon(Sidebar, Logo, SidebarCenterX, 45, markSize, WHITE, LogoFallback)
 if not MarkIsCustom then
 local markGrad = New("UIGradient", {}, Mark)
@@ -1371,7 +1371,7 @@ s.Ico.ImageColor3 = col
 end
 end
 local icol = active and C.On or C.Off
-local tcol = active and C.On or Color3.fromRGB(180, 173, 184)
+local tcol = active and C.On or DIM
 if animate then
 TweenService:Create(t.Icon, Tw(0.2), { ImageColor3 = icol }):Play()
 if t.Label then TweenService:Create(t.Label, Tw(0.2), { TextColor3 = tcol }):Play() end
@@ -1437,25 +1437,24 @@ local stepY = hasName and 88 or 74
 local y = (hasName and 48 or 43) + (idx - 1) * stepY
 local totalH = y + (hasName and 48 or 43)
 TabScroll.CanvasSize = UDim2.fromOffset(0, totalH)
-TabScroll.ScrollBarThickness = (totalH > 480) and 3 or 0
 TabScrollPad.Position = UDim2.fromOffset(0, totalH)
-SideSel.Size = UDim2.fromOffset(SIDEBAR_W - 18, hasName and 78 or 62)
+SideSel.Size = UDim2.fromOffset(SIDEBAR_W - 22, hasName and 78 or 62)
 local tab = setmetatable({ Subs = {}, Current = nil, Scrolling = false }, TabMT)
-local iconY = hasName and (y - 13) or y
-local iconSz = hasName and 26 or 34
+local iconY = hasName and (y - 12) or y
+local iconSz = hasName and 28 or 34
 tab.Icon = Icon(TabScroll, to.Icon or "box", SidebarCenterX, iconY, iconSz, C.Off)
 if hasName then
 tab.Label = New("TextLabel", {
 BackgroundTransparency = 1,
 Text = tostring(tabName),
 Font = FONT,
-TextSize = 16,
-TextColor3 = Color3.fromRGB(180, 173, 184),
+TextSize = 14,
+TextColor3 = DIM,
 TextXAlignment = Enum.TextXAlignment.Center,
 TextTruncate = Enum.TextTruncate.AtEnd,
 AnchorPoint = Vector2.new(0.5, 0.5),
 Position = UDim2.fromOffset(SidebarCenterX, y + 18),
-Size = UDim2.fromOffset(SIDEBAR_W - 20, 22),
+Size = UDim2.fromOffset(SIDEBAR_W - 18, 20),
 }, TabScroll)
 end
 local b = New("TextButton", { Text = "", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
@@ -1677,7 +1676,7 @@ dirty = true
 end
 if not dirty then return end
 local hex = "#" .. hl:ToHex()
-local function val(v, suf) return '&lt;font color=&quot;&#39; .. hex .. &#39;&quot;&gt;' .. tostring(v) .. "&lt;/font&gt;" .. suf end
+local function val(v, suf) return '<font color="' .. hex .. '">' .. tostring(v) .. "</font>" .. suf end
 local set = {}
 for _, v in ipairs(op.show or {}) do set[v] = true end
 segs.fps.lbl.Text = val(fps, " fps")
@@ -1693,14 +1692,14 @@ SideButton(Slot(), "sliders-horizontal", "SettingsPopup", OpenSettingsPopup)
 end
 local showToggle = (o.ShowToggleButton ~= nil) and o.ShowToggleButton or true
 if showToggle then
-local tSize = typeof(o.ToggleButtonSize) == "Vector2" and o.ToggleButtonSize or Vector2.new(152, 42)
+local tSize = typeof(o.ToggleButtonSize) == "Vector2" and o.ToggleButtonSize or Vector2.new(112, 42)
 local btnW, btnH = tSize.X, tSize.Y
 local T = New("TextButton", { Name = "ToggleButton", Text = "", AutoButtonColor = false, BackgroundColor3 = WHITE,
 Position = UDim2.new(0, 14, 0.5, -math.floor(btnH / 2)), Size = UDim2.fromOffset(btnW, btnH), ZIndex = 20 }, Gui)
-Corner(T, 8)
+Corner(T, 12)
 Grad(T, Color3.fromRGB(40, 36, 44), Color3.fromRGB(22, 20, 26), 90)
 local ts = Stroke(T, Accent, 1.2, 0.25)
-local iconSize = Vector2.new(btnW - 14, btnH - 10)
+local iconSize = Vector2.new(btnW - 20, btnH - 12)
 local tIcon, tIsCustom = Icon(T, Logo, btnW / 2, btnH / 2, iconSize, WHITE, LogoFallback)
 if not tIsCustom then
 tIcon.ImageColor3 = Accent
