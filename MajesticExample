@@ -1,0 +1,137 @@
+local MajesticLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/darkscrpt/Libs/refs/heads/main/MajesticLib"))()
+local Window = MajesticLib:Window({
+Title = "DARK",
+-- Replace with your GitHub raw transparent PNG of the DARK wordmark logo
+Logo = "https://raw.githubusercontent.com/darkscrpt/Libs/refs/heads/main/logo.png",
+LogoFallback = "moon",
+ConfigFolder = "MajesticTest",
+MenuKey = Enum.KeyCode.Insert,
+ShowToggleButton = true,
+ToggleButtonSize = Vector2.new(116, 42), -- Wide rectangular pill button to fit your DARK logo cleanly
+ShowTabNames = true, -- Displays clean tab labels underneath each sidebar icon
+})
+Window:CreateConfigSystem()
+Window:CreateKeybindList()
+Window:CreateSettingSystem()
+-- Tab 1: Main Controls & Dynamic Dropdowns
+local MainTab = Window:Tab({ Name = "Main", Icon = "home" })
+local SubControls = MainTab:SubTab({ Name = "Controls", Icon = "sliders" })
+local SubDropdowns = MainTab:SubTab({ Name = "Dropdowns", Icon = "list" })
+local LeftSec = SubControls:Section({ Name = "Player & Combat", Icon = "sword", Side = "Left" })
+local RightSec = SubControls:Section({ Name = "Visuals & Misc", Icon = "eye", Side = "Right" })
+local MainToggle = LeftSec:Toggle({
+Name = "Enable Feature",
+Default = true,
+Callback = function(state)
+print("Enable Feature:", state)
+end,
+Options = {
+{ Type = "Slider", Name = "Range", Min = 10, Max = 250, Default = 75, Suffix = "m" },
+{ Type = "Dropdown", Name = "Target Part", List = { "Head", "Torso", "HumanoidRootPart" }, Default = "Head" },
+{ Type = "Keybind", Name = "Feature Key" },
+},
+})
+local WalkSlider = LeftSec:Slider({
+Name = "WalkSpeed",
+Min = 16,
+Max = 200,
+Default = 16,
+Step = 1,
+Suffix = " studs",
+Callback = function(val)
+print("WalkSpeed:", val)
+end,
+})
+LeftSec:Keybind({
+Name = "Action Bind",
+Default = Enum.KeyCode.F,
+Callback = function(key)
+Window:Notify("Keybind Pressed", "Triggered: " .. key.Name, "keyboard", 2)
+end,
+})
+local StatusLabel = RightSec:Label({ Text = "Status: Ready" })
+RightSec:ColorPicker({
+Name = "ESP Color",
+Default = Color3.fromRGB(255, 205, 245),
+Callback = function(col)
+print("Color updated:", col:ToHex())
+end,
+})
+RightSec:Input({
+Name = "Custom Tag",
+Placeholder = "Enter tag...",
+Default = "VIP",
+Callback = function(txt)
+StatusLabel:SetText("Tag set to: " .. txt)
+end,
+})
+RightSec:Separator()
+RightSec:Button({
+Name = "Test Window Controls",
+Callback = function()
+print("IsVisible:", Window:IsVisible())
+Window:SetMenuKey(Enum.KeyCode.RightShift)
+Window:Notify("Menu Key Updated", "New toggle key: RightShift (or use floating button)", "info", 4)
+end,
+})
+-- SubTab 2: Dynamic Dropdown Testing (SetValues, SetOptions, Refresh)
+local DynLeft = SubDropdowns:Section({ Name = "Single & Search", Icon = "search", Side = "Left" })
+local DynRight = SubDropdowns:Section({ Name = "Multi & Updaters", Icon = "layers", Side = "Right" })
+local SingleDrop = DynLeft:Dropdown({
+Name = "Select Player",
+List = { "Player1", "Player2", "Player3" },
+Default = "Player1",
+Callback = function(val)
+print("SingleDrop:", val)
+end,
+})
+local SearchDrop = DynLeft:SearchDropdown({
+Name = "Search Item",
+List = { "Sword", "Shield", "Potion", "Bow", "Arrow" },
+Default = "Sword",
+Callback = function(val)
+print("SearchDrop:", val)
+end,
+})
+local MultiDrop = DynRight:MultiDropdown({
+Name = "Active Filters",
+List = { "Enemies", "Allies", "NPCs", "Chests" },
+Default = { "Enemies" },
+Callback = function(vals)
+print("MultiDrop:", table.concat(vals, ", "))
+end,
+})
+DynRight:Button({
+Name = "Refresh Lists (SetValues)",
+Callback = function()
+local playerNames = {}
+for _, plr in ipairs(game:GetService("Players"):GetPlayers()) do
+table.insert(playerNames, plr.Name)
+end
+if #playerNames == 0 then playerNames = { "LocalPlayer" } end
+SingleDrop:SetValues(playerNames)
+SearchDrop:SetOptions({ "Excalibur", "Aegis", "Elixir", "Dragon Bow", "Fire Arrow", "Staff" })
+MultiDrop:Refresh({ "Bosses", "Minions", "Drops", "Quests" })
+Window:Notify("Dropdowns Updated", "All 3 dropdown lists refreshed dynamically!", "check", 3)
+end,
+})
+-- Tabs 2 through 8: Named Tabs + Scrollable Sidebar Verification (8 total tabs)
+local extraTabs = {
+{ Name = "Combat", Icon = "flame" },
+{ Name = "Defense", Icon = "shield" },
+{ Name = "Movement", Icon = "zap" },
+{ Name = "World", Icon = "compass" },
+{ Name = "Auto Farm", Icon = "cpu" },
+{ Name = "Teleport", Icon = "globe" },
+{ Name = "Misc", Icon = "star" },
+}
+for i, info in ipairs(extraTabs) do
+local t = Window:Tab({ Name = info.Name, Icon = info.Icon })
+local st1 = t:SubTab({ Name = info.Name .. " Main", Icon = info.Icon })
+local st2 = t:SubTab({ Name = info.Name .. " Extra", Icon = "settings" })
+local s1 = st1:Section({ Name = info.Name .. " Settings", Icon = info.Icon, Side = "Left" })
+s1:Toggle({ Name = "Enable " .. info.Name, Default = false })
+s1:Slider({ Name = info.Name .. " Power", Min = 0, Max = 100, Default = i * 10 })
+local s2 = st2:Section({ Name = "Notes", Icon = "box", Side = "Left" })
+s2:Label("Named tab & scrollable sidebar verified!")
+end
