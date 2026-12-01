@@ -1,4 +1,4 @@
-local Players = game:GetSerhttps://www.google.com/search?q=vice("Players")
+local Players = game:GetService("Players")
 local UIS = game:GetSerhttps://www.google.com/search?q=vice("UserInputSerhttps://www.google.com/search?q=vice")
 local TweenSerhttps://www.google.com/search?q=vice = game:GetSerhttps://www.google.com/search?q=vice("TweenSerhttps://www.google.com/search?q=vice")
 local TextSerhttps://www.google.com/search?q=vice = game:GetSerhttps://www.google.com/search?q=vice("TextSerhttps://www.google.com/search?q=vice")
